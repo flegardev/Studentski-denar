@@ -1,7 +1,7 @@
 {
   "name": "@flegartech/studentski-denar",
   "version": "1.0.0",
-  "description": "Production-grade student financial management, exact-split calculation engine, and meal voucher tracking platform.",
+  "description": "TypeScript budgeting and bill-splitting calculations with currency formatting and reusable React components.",
   "type": "module",
   "scripts": {
     "dev": "vite",

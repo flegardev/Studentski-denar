@@ -31,7 +31,7 @@ export type TransactionType = z.infer<typeof TransactionTypeSchema>;
  * Transaction Entity
  */
 export const TransactionSchema = z.object({
-  id: z.string().uuid(),
+  id: z.guid(),
   title: z.string().min(1).max(120),
   amountCents: z.number().int().positive(),
   type: TransactionTypeSchema,

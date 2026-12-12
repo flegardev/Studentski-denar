@@ -31,7 +31,7 @@ export type TransactionType = z.infer<typeof TransactionTypeSchema>;
  * Transaction Entity
  */
 export const TransactionSchema = z.object({
-  id: z.string().uuid(),
+  id: z.guid(),
   title: z.string().min(1).max(120),
   amountCents: z.number().int().positive(),
   type: TransactionTypeSchema,
@@ -86,6 +86,6 @@ export const MonthlyBudgetSummarySchema = z.object({
   savingsRatePercentage: z.number(),
   mealVouchersUsedCount: z.number().int().min(0),
   totalVoucherSavingsCents: z.number().int().min(0),
-  categoryBreakdownCents: z.record(TransactionCategorySchema, z.number().int())
+  categoryBreakdownCents: z.partialRecord(TransactionCategorySchema, z.number().int())
 });
 export type MonthlyBudgetSummary = z.infer<typeof MonthlyBudgetSummarySchema>;

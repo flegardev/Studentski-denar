@@ -1,12 +1,12 @@
-# Studentski Denar
+# Študentski Denar
 
-Student budgeting calculations, bill splitting, currency formatting, and reusable budget components. Financial assumptions require separate validation before real-world use.
+TypeScript modules for student budgeting, expense splitting and currency formatting.
 
-## Scope
+[Source and usage](#development-and-verification) · [FlegarDev portfolio](https://flegardev-portfolio.vercel.app/)
 
-This repository currently contains TypeScript domain logic, hooks, and React components. It does not contain a complete application entry point or a verified hosted product. The build command checks/compiles TypeScript; it does not produce a deployable website. Previously advertised external demo links have been removed because ownership and operation could not be verified.
+## Project status
 
-Source: https://github.com/flegardev/Studentski-denar
+The repository contains calculation functions, hooks and reusable view components. Its validation suite checks budget totals and split arithmetic with deterministic inputs.
 
 ## Development and verification
 
@@ -21,15 +21,15 @@ npm test
 npm run build
 ```
 
-These checks passed locally on 2026-10-13. GitHub Actions repeats them on pull requests and changes to main. Tests cover domain behavior; they do not establish live authentication, persistence, or multi-user operation.
+GitHub Actions runs the same checks on pull requests and changes to `main`.
 
-## Structure
+## Architecture
 
-- `src/services`: domain calculations and workflow behavior.
-- `src/hooks`: React integration.
-- `src/components`: reusable interface components.
-- `src/types` and `src/utils`: types and formatting.
+- `src/types` validates inputs at the application boundary.
+- `src/services` contains domain calculations independent of React.
+- `src/hooks` and `src/components` connect those results to the interface.
+- `tests` covers the calculations and their edge cases.
 
-## Next useful milestone
+For a reproducible report, include the commit, Node version and command output. Use sample records and omit credentials.
 
-Add a small application shell and browser tests before presenting this repository as a working hosted application. Keep demonstration data clearly labeled and avoid claims that exceed the implemented scope.
+[Security reporting](SECURITY.md)

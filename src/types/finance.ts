@@ -86,6 +86,6 @@ export const MonthlyBudgetSummarySchema = z.object({
   savingsRatePercentage: z.number(),
   mealVouchersUsedCount: z.number().int().min(0),
   totalVoucherSavingsCents: z.number().int().min(0),
-  categoryBreakdownCents: z.record(TransactionCategorySchema, z.number().int())
+  categoryBreakdownCents: z.partialRecord(TransactionCategorySchema, z.number().int())
 });
 export type MonthlyBudgetSummary = z.infer<typeof MonthlyBudgetSummarySchema>;
